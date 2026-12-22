@@ -112,6 +112,15 @@ const AdminLogin = () => {
                 </div>
               </div>
 
+              <div className="text-right mt-2">
+                <Link
+                  to="/admin/forgot-password"
+                  className="text-sm text-accent hover:underline font-medium"
+                >
+                  Forgot Password?
+                </Link>
+              </div>
+
               <button
                 type="submit"
                 disabled={loading}

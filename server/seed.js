@@ -14,9 +14,10 @@ const seedDatabase = async (mongooseConnection) => {
       await connectDB();
     }
 
-    // Only seed if collections are empty (don't wipe existing data on real MongoDB)
-    const adminCount = await Admin.countDocuments();
-    if (adminCount === 0) {
+    // Only seed the default admin if no admin with that email exists.
+    // Never overwrite an existing admin's password or record.
+    const adminExists = await Admin.findOne({ email: 'lifewatersolution1@gmail.com' });
+    if (!adminExists) {
       const hashedPassword = await bcrypt.hash('admin123', 10);
       await Admin.create({
         name: 'Life Water Solutions Admin',
@@ -26,7 +27,7 @@ const seedDatabase = async (mongooseConnection) => {
       });
       console.log('Created admin user');
     } else {
-      console.log('Admin user already exists, skipping seed');
+      console.log('Admin user already exists, skipping seed (password untouched)');
     }
 
     const serviceCount = await ServiceItem.countDocuments();

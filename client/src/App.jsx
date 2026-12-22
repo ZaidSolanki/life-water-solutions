@@ -7,6 +7,7 @@ import Products from './pages/Products';
 import TrackBooking from './pages/TrackBooking';
 import Contact from './pages/Contact';
 import AdminLogin from './pages/AdminLogin';
+import AdminForgotPassword from './pages/AdminForgotPassword';
 import AdminDashboard from './pages/AdminDashboard';
 import AdminBookings from './pages/AdminBookings';
 import AdminAMC from './pages/AdminAMC';
@@ -55,6 +56,7 @@ function App() {
       <Route path="/contact" element={<Contact />} />
 
       <Route path="/admin/login" element={<PublicRoute><AdminLogin /></PublicRoute>} />
+      <Route path="/admin/forgot-password" element={<PublicRoute><AdminForgotPassword /></PublicRoute>} />
       <Route
         path="/admin/*"
         element={
