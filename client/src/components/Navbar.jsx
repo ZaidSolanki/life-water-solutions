@@ -64,9 +64,9 @@ const Navbar = () => {
           <div className="flex items-center justify-between h-16 md:h-20 w-full">
             <Link to="/" className="flex items-center gap-3 shrink-0 whitespace-nowrap" aria-label="Life Water Solutions Home">
               <Logo size="lg" />
-              <div className="hidden sm:block shrink-0 whitespace-nowrap">
-                <span className="font-display font-bold text-xl text-primary ">Life Water</span>
-                <span className="font-display font-bold text-xl text-primary tracking-widest block -mt-1 ">SOLUTIONS</span>
+              <div className="shrink-0 whitespace-nowrap">
+                <span className="font-display font-bold text-base md:text-xl text-primary leading-tight whitespace-nowrap">Life Water</span>
+                <span className="font-display font-bold text-base md:text-xl text-primary tracking-widest md:tracking-wider block -mt-1 whitespace-nowrap leading-tight">SOLUTIONS</span>
               </div>
             </Link>
 
